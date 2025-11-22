@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <div class="container">
+                <h1>🛒 Shopping Cart</h1>
+                <div class="login-form">
+                    <h2>Login</h2>
+                    <input type="text" id="username" placeholder="Username" value="john">
+                    <input type="password" id="password" placeholder="Password" value="secret123">
+                    <button onclick="login()">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Shopping Section -->
+        <div id="mainSection" class="section hidden">
+            <div class="container">
+                <div class="header">
+                    <h1>🛒 Shopping Cart</h1>
+                    <div class="header-buttons">
+                        <button onclick="showCart()" class="btn-primary">
+                            🛒 View Cart (<span id="cartCount">0</span>)
+                        </button>
+                        <button onclick="showOrderHistory()" class="btn-secondary">
+                            📋 Order History
+                        </button>
+                        <button onclick="logout()" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+
+                <!-- Items List -->
+                <div class="items-section">
+                    <h2>Available Items</h2>
+                    <div id="itemsList" class="items-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Your Cart</h2>
+                <button onclick="closeCart()" class="close-btn">✕</button>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                </div>
+                <button onclick="checkout()" class="btn-checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div id="orderModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 Order History</h2>
+                <button onclick="closeOrderHistory()" class="close-btn">✕</button>
+            </div>
+            <div id="ordersList" class="orders-list"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
