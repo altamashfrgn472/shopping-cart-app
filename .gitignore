@@ -22,3 +22,7 @@ npm-debug.log*
 
 # Testing
 coverage/
+
+# Documentation files (exclude from repo)
+*.md
+.kiro/
